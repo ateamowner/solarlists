@@ -18,6 +18,7 @@ import {
 import { homeFaqs } from "@/lib/editorial";
 import { faqPageSchema, personSchema, webSiteSchema } from "@/lib/schema";
 import { shareMeta } from "@/lib/share-meta";
+import { HeroArt } from "@/theme/hero-art";
 
 const title = `Ohio Solar Guide: Dayton, Columbus & Cincinnati | ${site.name}`;
 const description =
@@ -40,52 +41,61 @@ export default function HomePage() {
   const questions = homeFaqs();
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <div className="w-full">
       <JsonLd data={[webSiteSchema(), personSchema(), faqPageSchema(questions)]} />
 
-      <section className="max-w-3xl">
-        <p className="text-sm font-medium text-primary">{site.tagline}</p>
-        <h1 className="type-h1 mt-2">
-          Solar guides for Dayton, Columbus, Cincinnati, and nearby Ohio cities.
-        </h1>
-        <p className="type-prose mt-4">
-          {site.name} publishes a city hub for each Ohio market, with pages for
-          solar installation, TPO solar, and solar panels. Education on how
-          ownership works stays on this site. A consult, when you want one, goes
-          to {site.author}.
-        </p>
-        <p className="type-prose mt-3 text-muted-foreground">
-          Written by {site.author} in {site.authorLocation}. Last reviewed{" "}
-          {site.lastReviewedLabel}. If a figure is not cited, it is not on the
-          page.
-        </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a
-            href="#cities"
-            className="type-button inline-flex h-11 items-center justify-center rounded-lg bg-primary px-4 text-primary-foreground hover:bg-primary/90"
-          >
-            Browse Ohio cities
-          </a>
-          <Link
-            href="/consult/"
-            className="type-button inline-flex h-11 items-center justify-center rounded-lg border border-border bg-card px-4 hover:border-primary"
-          >
-            Book a consult
-          </Link>
-        </div>
-        <p className="mt-4 flex flex-col gap-2 text-sm font-medium sm:flex-row sm:flex-wrap sm:gap-x-5">
-          {anchors.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="underline underline-offset-2"
+      <div className="relative isolate overflow-hidden">
+        <HeroArt />
+        <div className="relative mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+        <section className="max-w-3xl">
+          <p className="type-label flex items-center gap-2 font-medium text-muted-foreground">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
+            {site.tagline}
+          </p>
+          <h1 className="type-h1 mt-2">
+            Solar guides for Dayton, Columbus, Cincinnati, and nearby Ohio cities.
+          </h1>
+          <p className="type-prose mt-4">
+            {site.name} publishes a city hub for each Ohio market, with pages for
+            solar installation, TPO solar, and solar panels. Education on how
+            ownership works stays on this site. A consult, when you want one, goes
+            to {site.author}.
+          </p>
+          <p className="type-prose mt-3 text-muted-foreground">
+            Written by {site.author} in {site.authorLocation}. Last reviewed{" "}
+            {site.lastReviewedLabel}. If a figure is not cited, it is not on the
+            page.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a
+              href="#cities"
+              className="type-button inline-flex h-11 items-center justify-center rounded-lg bg-primary px-4 text-primary-foreground hover:bg-primary/90"
             >
-              Solar in {item.label}, OH
+              Browse Ohio cities
+            </a>
+            <Link
+              href="/consult/"
+              className="type-button inline-flex h-11 items-center justify-center rounded-lg border border-border bg-card px-4 hover:border-primary"
+            >
+              Book a consult
             </Link>
-          ))}
-        </p>
-      </section>
+          </div>
+          <p className="mt-4 flex flex-col gap-2 text-sm font-medium sm:flex-row sm:flex-wrap sm:gap-x-5">
+            {anchors.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="underline underline-offset-2"
+              >
+                Solar in {item.label}, OH
+              </Link>
+            ))}
+          </p>
+        </section>
+        </div>
+      </div>
 
+      <div className="mx-auto w-full max-w-6xl px-4 pb-12 sm:px-6">
       <TrustStrip className="mt-10" />
 
       {cityRegionOrder.map((region) => {
@@ -174,6 +184,7 @@ export default function HomePage() {
 
       <FaqList faqs={questions} />
       <AdSlot />
+      </div>
     </div>
   );
 }

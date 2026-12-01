@@ -183,17 +183,17 @@ export function SolarChat() {
           role="dialog"
           aria-modal="false"
           aria-labelledby={labelId}
-          className="pointer-events-auto flex w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[16px] border text-[#1A1D18] shadow-[0_16px_40px_rgba(26,29,24,0.14)]"
+          className="pointer-events-auto flex w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[16px] border text-foreground shadow-[0_16px_40px_rgba(0,0,0,0.4)]"
           style={{
-            backgroundColor: "#FFFDF8",
-            borderColor: "#CFC3AA",
+            backgroundColor: "var(--card)",
+            borderColor: "var(--border)",
             maxHeight: barOffset
               ? "min(32rem, calc(100dvh - 14rem))"
               : "min(32rem, calc(100dvh - 6.5rem))",
           }}
         >
           <header className="flex items-start justify-between gap-3 border-b px-4 py-3"
-            style={{ borderColor: "#CFC3AA" }}
+            style={{ borderColor: "var(--border)" }}
           >
             <div className="min-w-0">
               <h2 id={labelId} className="font-heading text-lg font-semibold leading-6">
@@ -240,8 +240,8 @@ export function SolarChat() {
                   className="max-w-[90%] rounded-[14px] px-3 py-2 text-sm leading-6"
                   style={{
                     backgroundColor:
-                      message.role === "user" ? "#E8D5C4" : "#EFE8DA",
-                    color: "#1A1D18",
+                      message.role === "user" ? "color-mix(in srgb, var(--primary) 18%, var(--muted))" : "var(--muted)",
+                    color: "var(--foreground)",
                   }}
                 >
                   <p className="whitespace-pre-wrap">{message.text}</p>
@@ -283,8 +283,8 @@ export function SolarChat() {
                           onClick={() => send(chip.prompt)}
                           className="rounded-full border px-3 py-1.5 text-left text-[13px] leading-5 hover:border-primary disabled:opacity-60"
                           style={{
-                            borderColor: "#CFC3AA",
-                            backgroundColor: "#FFFDF8",
+                            borderColor: "var(--border)",
+                            backgroundColor: "var(--card)",
                           }}
                         >
                           {chip.label}
@@ -299,7 +299,7 @@ export function SolarChat() {
 
           <form
             className="border-t px-3 py-3"
-            style={{ borderColor: "#CFC3AA" }}
+            style={{ borderColor: "var(--border)" }}
             onSubmit={(event) => {
               event.preventDefault();
               send(draft);
@@ -316,8 +316,8 @@ export function SolarChat() {
                 onChange={(event) => setDraft(event.target.value)}
                 autoComplete="off"
                 placeholder="Type a question"
-                className="h-11 min-w-0 flex-1 rounded-lg border bg-[#FFFDF8] px-2.5 text-[16px] leading-[26px] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60"
-                style={{ borderColor: "#CFC3AA", color: "#1A1D18" }}
+                className="h-11 min-w-0 flex-1 rounded-lg border bg-background px-2.5 text-[16px] leading-[26px] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60"
+                style={{ borderColor: "var(--border)", color: "var(--foreground)" }}
               />
               <button
                 type="submit"
@@ -331,7 +331,7 @@ export function SolarChat() {
 
           <p
             className="border-t px-3 py-2 text-[11px] leading-4 text-muted-foreground"
-            style={{ borderColor: "#CFC3AA" }}
+            style={{ borderColor: "var(--border)" }}
           >
             {site.disclosure}
           </p>
@@ -345,7 +345,7 @@ export function SolarChat() {
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((current) => !current)}
         className="pointer-events-auto inline-flex h-12 items-center gap-2 rounded-full px-4 text-[15px] font-medium shadow-[0_12px_28px_rgba(26,29,24,0.16)]"
-        style={{ backgroundColor: "#8A4B12", color: "#FFF8EC" }}
+        style={{ backgroundColor: "var(--primary)", color: "var(--primary-foreground)" }}
       >
         <ChatIcon className="size-5" />
         <span>{open ? "Close chat" : "Ask about solar"}</span>

@@ -5,6 +5,8 @@
 // Live host is GitHub Pages only.
 // Vercel GitHub App uninstalled, no Vercel deploy status expected.
 
+import { siteTheme } from "@/theme/tokens";
+
 export const site = {
   name: "SolarLists",
   legalName: "SolarLists",
@@ -39,20 +41,8 @@ export const site = {
     "No credit card",
     "No pressure quotes",
   ] as const,
-  theme: {
-    background: "#F7F3EA",
-    foreground: "#1A1D18",
-    card: "#FFFDF8",
-    primary: "#8A4B12",
-    primaryForeground: "#FFF8EC",
-    muted: "#EFE8DA",
-    mutedForeground: "#5C574C",
-    accent: "#F3D27A",
-    accentForeground: "#3D2E0A",
-    border: "#CFC3AA",
-    ring: "#8A4B12",
-    footerStrip: "#EFE8DA",
-  },
+  /** Theme tokens live in src/theme/tokens.ts (accent, logo, hero). */
+  theme: siteTheme,
 } as const;
 
 export const primaryNav = [
