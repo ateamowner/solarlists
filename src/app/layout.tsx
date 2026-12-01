@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Source_Serif_4 } from "next/font/google";
 import { StickyMobileCallBar } from "@/components/phone-link";
+import { AdSenseLoader } from "@/components/adsense-loader";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SolarChat } from "@/components/solar-chat";
@@ -76,6 +77,7 @@ export default function RootLayout({
       className={`${sans.variable} ${serif.variable} h-full scroll-smooth antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background pb-28 text-foreground md:pb-0">
+        <AdSenseLoader />
         <div
           hidden
           aria-hidden="true"

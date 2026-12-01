@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdSlot } from "@/components/ad-slot";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -134,6 +135,7 @@ export default async function CityHubPage({
 
           <LocalFactsBlock city={city} />
           <FaqList faqs={questions} />
+          <AdSlot />
           <NearbyCityHubs city={city} />
           <NearbyCityLinks
             city={city}

@@ -64,6 +64,38 @@ export default function PrivacyPage() {
         <li>We do not publish dollar-per-watt figures, splits, or commissions.</li>
       </ul>
 
+
+      <h2 className="type-h2 mt-8">Cookies and ads</h2>
+      <p className="type-prose mt-3">
+        This site may use cookies and similar storage for basic functions, such
+        as the consult form. When ads are shown, third-party vendors, including
+        Google, use cookies to serve ads based on a user&apos;s prior visits to
+        this website or other websites.
+      </p>
+      <p className="type-prose mt-3">
+        Google uses the DoubleClick DART cookie to serve ads to you based on
+        your visit to this site and other sites on the Internet. You can opt
+        out of personalized advertising, including the use of the DART cookie,
+        at{" "}
+        <a
+          href="https://adssettings.google.com"
+          className="underline underline-offset-2"
+          rel="noopener noreferrer"
+        >
+          adssettings.google.com
+        </a>
+        . You can also opt out of some third-party vendors&apos; use of cookies
+        for personalized advertising at{" "}
+        <a
+          href="https://www.aboutads.info/choices/"
+          className="underline underline-offset-2"
+          rel="noopener noreferrer"
+        >
+          aboutads.info/choices
+        </a>
+        .
+      </p>
+
       <h2 className="type-h2 mt-8">Contact</h2>
       <p className="type-prose mt-3">
         Email{" "}

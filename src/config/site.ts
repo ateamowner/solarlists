@@ -68,7 +68,9 @@ export const footerNav = [
   { href: "/how-we-list/", label: "How SolarLists works" },
   { href: "/sources/", label: "Sources" },
   { href: "/consult/", label: "Consult" },
+  { href: "/contact/", label: "Contact" },
   { href: "/privacy/", label: "Privacy" },
+  { href: "/terms/", label: "Terms" },
 ] as const;
 
 /** IC markets only. Do not invent a map or ZIP list beyond this. */

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdSlot } from "@/components/ad-slot";
 import Link from "next/link";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
@@ -172,6 +173,7 @@ export default function HomePage() {
       </section>
 
       <FaqList faqs={questions} />
+      <AdSlot />
     </div>
   );
 }
