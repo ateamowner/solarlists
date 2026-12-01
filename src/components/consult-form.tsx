@@ -13,6 +13,7 @@ import {
   site,
 } from "@/config/site";
 import { consultGate, normalizeZip } from "@/lib/consult-eligibility";
+import { formLeadAttrs, genericLeadParams, leadAttrs } from "@/lib/tracking";
 
 const fieldClassName =
   "h-11 w-full rounded-lg border border-input bg-card px-2.5 text-[16px] leading-[26px] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
@@ -158,6 +159,7 @@ export function ConsultForm({ compact }: { compact?: boolean }) {
       method={site.contactReady ? "POST" : undefined}
       acceptCharset="UTF-8"
       autoComplete="off"
+      {...formLeadAttrs(genericLeadParams("none"))}
       onSubmit={(event) => {
         if (!draft.contact.trim()) {
           event.preventDefault();
@@ -582,7 +584,11 @@ export function ConsultForm({ compact }: { compact?: boolean }) {
           {site.email}
         </a>
         . Call or text{" "}
-        <a href={`tel:${site.phoneTel}`} className="underline underline-offset-2">
+        <a
+          href={`tel:${site.phoneTel}`}
+          className="underline underline-offset-2"
+          {...leadAttrs("lead_call", genericLeadParams("none"))}
+        >
           {site.phone}
         </a>
         .

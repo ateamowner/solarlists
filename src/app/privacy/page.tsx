@@ -56,6 +56,18 @@ export default function PrivacyPage() {
         companies from this site.
       </p>
 
+
+      <h2 className="type-h2 mt-8">Cookies and analytics</h2>
+      <p className="type-prose mt-3">
+        When a Google Analytics measurement ID is configured for this site, we
+        use Google Analytics 4 to count page views and lead events (call taps
+        and consult-form submissions). Google may set cookies such as _ga and
+        _ga_* to tell visits apart. We use this to see which pages lead to a
+        consult. We do not use these events to invent or estimate numbers. If
+        no measurement ID is configured, this site does not load Google
+        Analytics.
+      </p>
+
       <h2 className="type-h2 mt-8">What we do not do</h2>
       <ul className="mt-3 list-disc space-y-2 pl-5 leading-7">
         <li>We do not take card numbers on this site.</li>

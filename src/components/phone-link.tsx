@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/config/site";
+import { genericLeadParams, leadAttrs } from "@/lib/tracking";
 
 export function PhoneLink({
   className,
@@ -13,7 +14,11 @@ export function PhoneLink({
   children?: React.ReactNode;
 }) {
   return (
-    <a href={`tel:${site.phoneTel}`} className={className}>
+    <a
+      href={`tel:${site.phoneTel}`}
+      className={className}
+      {...leadAttrs("lead_call", genericLeadParams("none"))}
+    >
       {children ?? site.phone}
     </a>
   );
@@ -70,6 +75,7 @@ export function StickyMobileCallBar() {
       <a
         href={`tel:${site.phoneTel}`}
         className="mt-1 block text-center text-[13px] leading-5 text-muted-foreground underline underline-offset-2"
+        {...leadAttrs("lead_call", genericLeadParams("none"))}
       >
         Call or text {site.phone}
       </a>
