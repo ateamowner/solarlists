@@ -25,6 +25,7 @@ const educationPaths = [
   { path: "/contact/", priority: 0.4, changeFrequency: "yearly" as const },
   { path: "/privacy/", priority: 0.4, changeFrequency: "yearly" as const },
   { path: "/terms/", priority: 0.4, changeFrequency: "yearly" as const },
+  { path: "/news/blackrock-aes-ohio/", priority: 0.6, changeFrequency: "monthly" as const },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
