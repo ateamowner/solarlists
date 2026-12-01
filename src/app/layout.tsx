@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Anton, Instrument_Serif, JetBrains_Mono, Montserrat } from "next/font/google";
 import { StickyMobileCallBar } from "@/components/phone-link";
 import { AdSenseLoader } from "@/components/adsense-loader";
 import { SiteFooter } from "@/components/site-footer";
@@ -8,17 +8,34 @@ import { SolarChat } from "@/components/solar-chat";
 import { GaScript } from "@/components/ga-script";
 import { site } from "@/config/site";
 import "./globals.css";
+import "@/theme/theme.css";
 import { shareImage } from "@/lib/share-meta";
 
-const sans = Inter({
+// Fonts for the shared *lists style system (see docs/theme.md).
+const sans = Montserrat({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
-const serif = Source_Serif_4({
+const display = Anton({
   subsets: ["latin"],
-  variable: "--font-source-serif",
+  weight: "400",
+  variable: "--font-anton",
+  display: "swap",
+});
+
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -59,10 +76,14 @@ const themeVars = Object.entries({
   "--accent": site.theme.accent,
   "--accent-foreground": site.theme.accentForeground,
   "--border": site.theme.border,
-  "--input": site.theme.border,
+  "--input": site.theme.input,
   "--ring": site.theme.ring,
   "--footer-strip": site.theme.footerStrip,
-  "--destructive": "#8B1E1E",
+  "--destructive": "#ff7a7a",
+  "--accent-soft": site.theme.accentSoft,
+  "--accent-deep": site.theme.accentDeep,
+  "--shadow-card-token": site.theme.shadow,
+  "--radius-token": site.theme.radius,
 })
   .map(([key, value]) => `${key}: ${value}`)
   .join("; ");
@@ -75,7 +96,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${serif.variable} h-full scroll-smooth antialiased`}
+      className={`${sans.variable} ${display.variable} ${serif.variable} ${mono.variable} h-full scroll-smooth antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background pb-28 text-foreground md:pb-0">
         <AdSenseLoader />

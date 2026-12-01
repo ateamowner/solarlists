@@ -70,7 +70,11 @@ export default async function CityHubPage({
   const intro = hubIntro(city);
 
   return (
-    <article className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <article className="relative isolate mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <div
+        aria-hidden="true"
+        className="hero-glow pointer-events-none absolute left-1/2 top-0 -z-10 h-[520px] w-screen -translate-x-1/2 opacity-80"
+      />
       <JsonLd
         data={[
           publisherLocalBusiness(city),
@@ -85,9 +89,9 @@ export default async function CityHubPage({
         ]}
       />
 
-      <div className="mt-4 grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)] md:grid-rows-[auto_1fr]">
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)] md:grid-rows-[auto_1fr]">
         <header className="md:col-start-1">
-          <p className="text-sm font-medium text-primary">{city.state}</p>
+          <p className="type-label font-medium text-primary">{city.state}</p>
           <h1 className="type-h1 mt-2">
             {`Solar in ${city.name}, ${city.stateAbbr}`}
           </h1>

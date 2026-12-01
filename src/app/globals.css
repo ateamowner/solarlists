@@ -1,16 +1,28 @@
 @import "tailwindcss";
 
+/*
+ * *lists shared style system (ported from the PlumberLists pilot).
+ * Colors come from src/theme/tokens.ts via CSS variables set in layout.tsx.
+ * Fonts: Anton (display), Instrument Serif italic (accent), JetBrains Mono
+ * (eyebrows, labels, buttons), Montserrat (body).
+ */
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-source-serif);
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  --font-display: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, Menlo, monospace;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-deep: var(--accent-deep);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -19,30 +31,35 @@
   --color-primary: var(--primary);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: 0.3rem;
-  --radius-md: 0.4rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 1rem;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-card: var(--radius-token, 6px);
+  --shadow-card: var(--shadow-card-token, 0 18px 40px rgba(0, 0, 0, 0.35));
 }
 
+/* Fallbacks only; the live values are injected from tokens.ts. */
 :root {
-  --background: #F7F3EA;
-  --foreground: #1A1D18;
-  --card: #FFFDF8;
-  --card-foreground: #1A1D18;
-  --primary: #8A4B12;
-  --primary-foreground: #FFF8EC;
-  --secondary: #EFE8DA;
-  --secondary-foreground: #1A1D18;
-  --muted: #EFE8DA;
-  --muted-foreground: #5C574C;
-  --accent: #F3D27A;
-  --accent-foreground: #3D2E0A;
-  --destructive: #8B1E1E;
-  --border: #CFC3AA;
-  --input: #CFC3AA;
-  --ring: #8A4B12;
-  --footer-strip: #EFE8DA;
+  --background: #0a1016;
+  --foreground: #eef2f5;
+  --card: #111a23;
+  --card-foreground: #eef2f5;
+  --primary: #f4c430;
+  --primary-foreground: #04131d;
+  --secondary: #16222d;
+  --secondary-foreground: #eef2f5;
+  --muted: #16222d;
+  --muted-foreground: #97a6b3;
+  --accent: #5fe0c6;
+  --accent-foreground: #03231d;
+  --accent-soft: #8fd6fa;
+  --accent-deep: #0e4c78;
+  --destructive: #ff7a7a;
+  --border: #24323f;
+  --input: #2c3d4c;
+  --ring: #f4c430;
+  color-scheme: dark;
 }
 
 @layer base {
@@ -50,13 +67,115 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-sans text-[16px] leading-[26px];
+    @apply overflow-x-hidden bg-background text-foreground font-sans;
+    font-size: 16px;
+    line-height: 27px;
   }
   html {
-    @apply font-sans;
+    @apply overflow-x-hidden font-sans;
+    background: var(--background);
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  a {
+    text-decoration-color: color-mix(in srgb, var(--primary) 70%, transparent);
+  }
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: color-mix(in srgb, var(--muted-foreground) 75%, transparent);
+  }
+  #quote {
+    scroll-margin-top: 5.5rem;
   }
 }
 
+@layer components {
+  /* Display headings: condensed uppercase (Anton has one weight). */
+  .font-heading,
+  .font-display {
+    font-weight: 400 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.04;
+  }
+  h2.font-heading {
+    line-height: 1.02;
+  }
+  .type-h1 {
+    font-size: clamp(32px, 9.2vw, 52px);
+    line-height: 0.95;
+    letter-spacing: 0;
+  }
+  @media (min-width: 640px) {
+    .type-h1 {
+      font-size: clamp(52px, 6vw, 84px);
+      line-height: 0.93;
+    }
+  }
+  /* Mono eyebrow / label. */
+  .type-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .type-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  /* Mono button text on pill buttons. */
+  .type-button {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 999px;
+  }
+  .type-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card-token, 0 18px 40px rgba(0, 0, 0, 0.35));
+  }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--foreground);
+  }
+  .hero-glow {
+    background:
+      radial-gradient(60% 70% at 78% 45%, color-mix(in srgb, var(--accent-deep) 75%, transparent), transparent 70%),
+      radial-gradient(40% 50% at 85% 40%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 70%);
+  }
+  /* Film grain, static (no animation, cheap to paint). */
+  .grain {
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  /* Section rhythm: hairline top rule above each major section heading. */
+  .section-rule {
+    border-top: 1px solid var(--border);
+    padding-top: 2.5rem;
+  }
+}
+
+/* SolarLists-specific components (kept from the previous theme). */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -71,23 +190,14 @@
 }
 
 @layer components {
-  .type-h1 {
-    @apply font-heading font-semibold tracking-tight text-[32px] leading-10 md:text-[40px] md:leading-[48px];
-  }
   .type-h2 {
-    @apply font-heading font-semibold text-[22px] leading-[30px];
+    @apply font-heading text-[28px] leading-[1.02];
   }
   .type-prose {
     @apply max-w-[36rem] text-base leading-[26px];
   }
   .type-small {
     @apply text-[13px] leading-5 text-muted-foreground;
-  }
-  .type-label {
-    @apply text-[13px] leading-5 font-medium;
-  }
-  .type-button {
-    @apply text-[15px] leading-5 font-medium;
   }
 
   .home-soft-rule {
@@ -131,12 +241,12 @@
   .editorial-rule[open] {
     border-color: var(--primary);
     background-color: color-mix(in srgb, var(--accent) 22%, var(--card));
-    box-shadow: 0 12px 28px rgba(26, 29, 24, 0.08);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
   }
 
   .clay-panel {
-    border-color: #cfc3aa;
-    background-color: #f7f3ea;
+    border-color: var(--border);
+    background-color: var(--muted);
   }
 }
 
