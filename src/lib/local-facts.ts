@@ -11,6 +11,8 @@ export type LocalFacts = {
   permitNote: string;
   permitLinks: SourceLink[];
   faqs: Faq[];
+  /** Optional on-site article tied to the utility, shown under the utility note. */
+  utilityArticle?: { label: string; href: string };
 };
 
 /** Statewide net-metering sources (PUCO + Ohio Administrative Code). */
@@ -45,6 +47,10 @@ const facts: Record<string, LocalFacts> = {
     utilityNote:
       "AES Ohio publishes its own net metering and interconnection pages. Interconnection is approved before net metering starts.",
     utilityLinks: aesLinks,
+    utilityArticle: {
+      label: "AES Ohio ownership change: what it could mean for homeowners",
+      href: "/news/blackrock-aes-ohio/",
+    },
     permitAuthority: "City of Dayton Building Inspection Division",
     permitNote:
       "Dayton issues its own building and electrical permits. The city says a licensed electrician registered with the City of Dayton applies for the electrical permit. Townships outside the city limits use Montgomery County Building Regulations instead.",

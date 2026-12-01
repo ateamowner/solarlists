@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { City } from "@/config/site";
 import { localFacts, ohioNetMetering, type SourceLink } from "@/lib/local-facts";
 
@@ -26,6 +27,14 @@ export function LocalFactsBlock({ city }: { city: City }) {
       <h3 className="mt-4 font-heading text-lg font-semibold">Electric utility: {facts.utility}</h3>
       <p className="mt-1 text-sm leading-6">{facts.utilityNote}</p>
       <Sources links={facts.utilityLinks} />
+      {facts.utilityArticle ? (
+        <p className="mt-2 text-sm leading-6">
+          Read next:{" "}
+          <Link href={facts.utilityArticle.href} className="font-medium underline underline-offset-2">
+            {facts.utilityArticle.label}
+          </Link>
+        </p>
+      ) : null}
       <h3 className="mt-4 font-heading text-lg font-semibold">Ohio net metering</h3>
       <p className="mt-1 text-sm leading-6">{ohioNetMetering.summary}</p>
       <Sources links={ohioNetMetering.links} />
