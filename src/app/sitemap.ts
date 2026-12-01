@@ -22,7 +22,9 @@ const educationPaths = [
   { path: "/how-we-list/", priority: 0.5, changeFrequency: "monthly" as const },
   { path: "/sources/", priority: 0.5, changeFrequency: "monthly" as const },
   { path: "/consult/", priority: 0.6, changeFrequency: "monthly" as const },
+  { path: "/contact/", priority: 0.4, changeFrequency: "yearly" as const },
   { path: "/privacy/", priority: 0.4, changeFrequency: "yearly" as const },
+  { path: "/terms/", priority: 0.4, changeFrequency: "yearly" as const },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
