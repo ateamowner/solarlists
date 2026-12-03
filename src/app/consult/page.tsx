@@ -15,7 +15,7 @@ import {
 import { faqPageSchema } from "@/lib/schema";
 import { shareMeta } from "@/lib/share-meta";
 
-const title = `Request a Solar Consult in Ohio, ${site.name}`;
+const title = `Request a Solar Consult in Ohio: What to Expect | ${site.name}`;
 const description =
   "A SolarLists consult is a conversation with a professional solar consultant, not three bids or a ZIP wizard. What to have ready and what happens next.";
 

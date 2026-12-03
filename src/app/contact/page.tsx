@@ -5,7 +5,7 @@ import { PhoneLink } from "@/components/phone-link";
 import { site } from "@/config/site";
 import { shareMeta } from "@/lib/share-meta";
 
-const title = `Contact ${site.name}`;
+const title = `Contact ${site.name}: Call, Text, Email or Consult Form`;
 const description =
   `Call, text, or email ${site.name}, or use the consult form. Written by ${site.author} in ${site.authorLocation}.`;
 
