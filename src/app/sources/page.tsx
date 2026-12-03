@@ -15,7 +15,7 @@ import {
 import { faqPageSchema } from "@/lib/schema";
 import { shareMeta } from "@/lib/share-meta";
 
-const title = `Sources and editorial policy, ${site.name}`;
+const title = `Sources and Editorial Policy for Solar Guides | ${site.name}`;
 const description =
   "How SolarLists treats numbers: cite or omit, last-reviewed dates, what we will never publish, and the same rules for Ask about solar. No invented city prices.";
 

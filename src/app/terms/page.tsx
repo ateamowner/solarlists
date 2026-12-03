@@ -4,7 +4,7 @@ import { PhoneLink } from "@/components/phone-link";
 import { consultMarketSentence, site } from "@/config/site";
 import { shareMeta } from "@/lib/share-meta";
 
-const title = `Terms of Use, ${site.name}`;
+const title = `Terms of Use for ${site.name}, an Ohio Solar Education Site`;
 const description =
   `Terms for using ${site.name}, an Ohio solar education site. A consult is optional and is not a contract.`;
 

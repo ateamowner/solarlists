@@ -1611,12 +1611,23 @@ export function hubTitle(city: City): string {
   return options.find((title) => title.length <= 60) ?? `Solar Companies in ${city.name}, ${city.stateAbbr}`;
 }
 
+/**
+ * Title tag for service pages: the H1 when it already runs 50-60 characters,
+ * otherwise the H1 plus the site name so Bing's "title too short" check passes.
+ */
 export function pageTitle(service: Service, city: City): string {
   const locked = lockedH1(service, city);
-  if (locked.length <= 60) return locked;
-  const shorter = `${service.name} in ${city.name}, ${city.stateAbbr}: Guide`;
-  if (shorter.length <= 60) return shorter;
-  return `${service.name} in ${city.name}, ${city.stateAbbr}`;
+  let base = locked;
+  if (locked.length > 60) {
+    const shorter = `${service.name} in ${city.name}, ${city.stateAbbr}: Guide`;
+    base = shorter.length <= 60 ? shorter : `${service.name} in ${city.name}, ${city.stateAbbr}`;
+  }
+  if (base.length >= 50) return base;
+  const candidates = [
+    `${base} | ${site.name}`,
+    `${service.name} in ${city.name}: Homeowner Guide | ${site.name}`,
+  ];
+  return candidates.find((t) => t.length >= 50 && t.length <= 60) ?? base;
 }
 
 export const costGuide = {
