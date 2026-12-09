@@ -329,7 +329,7 @@ export function servicePageLastmod(
   );
 }
 
-/** lastmod for the /<city>/ hub: newest of the city block and its listings. */
+/** lastmod for the /<city>/ hub: newest of the city block, its hub block, and its listings. */
 export function cityPageLastmod(
   citySlug: string,
   serviceSlugs: string[]
@@ -338,6 +338,7 @@ export function cityPageLastmod(
   return newest(
     d.template,
     d.city.get(citySlug),
+    d.seasonal.get(`${citySlug}:hub`),
     ...serviceSlugs.map((s) => d.listings.get(`${citySlug}:${s}`))
   );
 }

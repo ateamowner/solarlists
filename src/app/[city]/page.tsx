@@ -29,6 +29,7 @@ import {
   publisherLocalBusiness,
 } from "@/lib/schema";
 import { shareMeta } from "@/lib/share-meta";
+import { SeasonalHubSection, seasonalHubFaqs } from "@/seasonal";
 
 export const dynamicParams = false;
 
@@ -66,7 +67,7 @@ export default async function CityHubPage({
   if (!city) notFound();
 
   const tpo = getService("tpo-solar");
-  const questions = hubFaqs(city);
+  const questions = seasonalHubFaqs(city, hubFaqs(city));
   const intro = hubIntro(city);
 
   return (
@@ -138,6 +139,7 @@ export default async function CityHubPage({
           </ul>
 
           <LocalFactsBlock city={city} />
+          <SeasonalHubSection city={city} />
           <FaqList faqs={questions} />
           <AdSlot />
           <NearbyCityHubs city={city} />
