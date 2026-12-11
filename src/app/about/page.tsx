@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { TopCityHubs } from "@/components/internal-links";
 import Link from "next/link";
 import { Disclosure } from "@/components/disclosure";
+import { IdentityLine } from "@/components/identity-line";
 import { JsonLd } from "@/components/json-ld";
 import { consultMarketSentence, site } from "@/config/site";
 import { personSchema, webSiteSchema } from "@/lib/schema";
@@ -24,6 +25,7 @@ export default function AboutPage() {
       <JsonLd data={[webSiteSchema(), personSchema()]} />
       <p className="text-sm font-medium text-primary">Author</p>
       <h1 className="type-h1 mt-2">About SolarLists</h1>
+      <IdentityLine className="mt-4" />
       <p className="mt-4 text-sm text-muted-foreground">
         Last reviewed {site.lastReviewedLabel}.
       </p>

@@ -2,6 +2,10 @@
 
 > SolarLists (solarlists.com) publishes Ohio homeowner solar guides for Dayton, Columbus, Cincinnati and nearby cities, written by a professional solar consultant based in Tipp City, Ohio. It explains buying a system versus third-party ownership (TPO / $0 down), utility net metering (AES Ohio, Duke Energy Ohio, AEP Ohio) and roof and shade checks. Homeowners can request a no-pressure consult; requests go to the consultant directly (call or text (937) 777-9093). SolarLists does not invent installer names, savings figures or prices.
 
+## About this site
+- SolarLists (solarlists.com) publishes homeowner solar guides for Dayton and the Miami Valley, Ohio, plus Columbus and Cincinnati, written by a professional solar consultant based in Tipp City, Ohio. It does not list, rank or sell requests to installers; consult requests go to the consultant directly.
+- Not affiliated with SolarList.io.
+
 ## Key pages
 - [Solar consult](https://solarlists.com/consult/)
 - [Solar in Dayton, OH](https://solarlists.com/dayton-oh/)
