@@ -12,7 +12,7 @@ const title = `How ${site.name} Works`;
 /** Title tag only (50-60 chars); JSON-LD keeps the short name above. */
 const metaTitle = `How ${site.name} Works: Ohio Solar Education and Consults`;
 const description =
-  `${site.name} publishes Ohio solar guides for Dayton, Columbus, Cincinnati and nearby cities. Consult requests go to the consultant and are not sold to installers.`;
+  `${site.name} publishes Ohio solar guides for Dayton, Columbus, Cincinnati and nearby cities. Consult requests go to the consultant, never to installers.`;
 
 export const metadata: Metadata = {
   title: metaTitle,
