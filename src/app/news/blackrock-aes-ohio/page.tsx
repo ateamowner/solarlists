@@ -16,15 +16,16 @@ const dateLabel = "December 1, 2026";
 
 const title =
   "BlackRock's GIP and AES: What the Sale Could Mean for AES Ohio Homeowners";
+const metaTitle = "BlackRock's GIP and AES Sale: What It Could Mean for Ohio";
 const description =
-  "A cited guide to the GIP and EQT led purchase of AES Corp, what regulators approved, and what it could mean for Dayton area AES Ohio customers thinking about solar.";
+  "A cited guide to the GIP and EQT led purchase of AES Corp, what regulators approved, and what it could mean for Dayton area AES Ohio solar customers.";
 
 export const metadata: Metadata = {
-  title,
+  title: metaTitle,
   description,
   alternates: { canonical: path },
   robots: indexableRobots,
-  ...shareMeta(title, description, path),
+  ...shareMeta(metaTitle, description, path),
 };
 
 /** Every fact on the page points at one of these. */
