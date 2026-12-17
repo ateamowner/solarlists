@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { IdentityLine } from "@/components/identity-line";
 import { JsonLd } from "@/components/json-ld";
 import { PhoneLink } from "@/components/phone-link";
 import { canonicalUrl, site } from "@/config/site";
@@ -48,6 +49,7 @@ export default function HowWeListPage() {
         ]}
       />
       <h1 className="type-h1 mt-4">How SolarLists works</h1>
+      <IdentityLine className="mt-4" />
       <p className="type-prose mt-6">
         SolarLists publishes Ohio homeowner solar guides for Dayton, Columbus,
         Cincinnati and nearby cities. It is written by a professional solar

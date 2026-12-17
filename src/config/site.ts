@@ -1638,3 +1638,30 @@ export const costGuide = {
   disclaimer:
     "This is a national published range, not a Dayton-area or city-specific survey. SolarLists does not invent city-specific dollar amounts. Broader cash-purchase studies report higher national medians than marketplace quotes.",
 } as const;
+
+/**
+ * Site identity (AIO, 2026-12-11). One sentence that says what the site is,
+ * who writes it, where it covers, and how it treats installers. Used on the
+ * homepage, About, How SolarLists works, llms.txt and the Organization JSON-LD.
+ * Facts here are already on the site (About, How SolarLists works, llms.txt).
+ *
+ * TODO(Anthony): add real profile URLs to `sameAs` (Google Business Profile,
+ * LinkedIn, Facebook) once they exist. None were found on 2026-12-11.
+ */
+export const identity = {
+  areaLabel: "Dayton and the Miami Valley, Ohio, plus Columbus and Cincinnati",
+  areaServed: ["Dayton, OH", "Miami Valley, OH", "Columbus, OH", "Cincinnati, OH"],
+  /** Look-alike site (see also open PR #34). */
+  notAffiliatedWith: ["SolarList.io"],
+  sameAs: [] as string[],
+};
+
+export function identitySentence() {
+  return `${site.name} (${site.domain}) publishes homeowner solar guides for ${identity.areaLabel}, written by ${site.author} based in ${site.authorLocation}. It does not list, rank or sell requests to installers; consult requests go to the consultant directly.`;
+}
+
+export function notAffiliatedLine() {
+  return identity.notAffiliatedWith.length
+    ? `Not affiliated with ${identity.notAffiliatedWith.join(" or ")}.`
+    : "";
+}

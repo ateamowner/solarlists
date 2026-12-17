@@ -1,4 +1,6 @@
 import {
+  identity,
+  identitySentence,
   canonicalUrl,
   cityPath,
   servicePath,
@@ -22,6 +24,22 @@ export function personSchema() {
     url: canonicalUrl("/about/"),
     email: site.email,
     telephone: site.phoneTel,
+  };
+}
+
+/** Homepage Organization (AIO 2026-12-11). Guide publisher, no address or ratings. */
+export function organizationSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://solarlists.com/#organization",
+    name: site.name,
+    url: canonicalUrl("/"),
+    email: site.email,
+    description: identitySentence(),
+    areaServed: identity.areaServed.map((name) => ({ "@type": "Place", name })),
+    founder: { "@id": "https://solarlists.com/#author" },
+    ...(identity.sameAs.length ? { sameAs: identity.sameAs } : {}),
   };
 }
 
