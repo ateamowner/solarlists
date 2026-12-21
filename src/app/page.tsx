@@ -16,7 +16,8 @@ import {
   guideLabel,
 } from "@/config/site";
 import { homeFaqs } from "@/lib/editorial";
-import { faqPageSchema, personSchema, webSiteSchema } from "@/lib/schema";
+import { faqPageSchema, organizationSchema, personSchema, webSiteSchema } from "@/lib/schema";
+import { IdentityLine } from "@/components/identity-line";
 import { shareMeta } from "@/lib/share-meta";
 import { HeroArt } from "@/theme/hero-art";
 
@@ -42,7 +43,7 @@ export default function HomePage() {
 
   return (
     <div className="w-full">
-      <JsonLd data={[webSiteSchema(), personSchema(), faqPageSchema(questions)]} />
+      <JsonLd data={[webSiteSchema(), organizationSchema(), personSchema(), faqPageSchema(questions)]} />
 
       <div className="relative isolate overflow-hidden">
         <HeroArt />
@@ -66,6 +67,7 @@ export default function HomePage() {
             {site.lastReviewedLabel}. If a figure is not cited, it is not on the
             page.
           </p>
+          <IdentityLine className="mt-3 type-prose" />
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="#cities"
