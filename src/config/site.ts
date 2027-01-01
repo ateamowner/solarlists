@@ -25,7 +25,21 @@ export const site = {
   formAction: "https://formsubmit.co/owner@ateamcontractings.com",
   formRedirect: "https://solarlists.com/request-sent/",
   tagline: "Ohio city guides and clear solar education for homeowners.",
-  year: 2026,
+  /** Year label in titles, H1s and link text (2027 seasonal refresh, draft 01). */
+  year: 2027,
+  /**
+   * Footer copyright year: the build year in US Eastern time, never earlier
+   * than 2026 (2027 seasonal refresh, draft 01).
+   */
+  copyrightYear: Math.max(
+    2026,
+    Number(
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        year: "numeric",
+      }).format(new Date()),
+    ),
+  ),
   lastReviewed: "2026-09-23",
   lastReviewedLabel: "September 23, 2026",
   description:
@@ -1603,10 +1617,10 @@ export function guideLabel(service: Service, city: City): string {
 /** City hub title: descriptive and keeps "Best" (Anthony 10/16). Falls back to shorter forms for long city names. */
 export function hubTitle(city: City): string {
   const options = [
-    `Solar Companies in ${city.name}, ${city.stateAbbr}: 2026 Costs, Incentives & Guide`,
-    `Solar Companies in ${city.name}, ${city.stateAbbr}: 2026 Costs & Incentives`,
+    `Solar Companies in ${city.name}, ${city.stateAbbr}: ${site.year} Costs, Incentives & Guide`,
+    `Solar Companies in ${city.name}, ${city.stateAbbr}: ${site.year} Costs & Incentives`,
     `Solar Companies in ${city.name}, ${city.stateAbbr}: Costs & Incentives`,
-    `Solar Companies in ${city.name}, ${city.stateAbbr}: 2026 Guide`,
+    `Solar Companies in ${city.name}, ${city.stateAbbr}: ${site.year} Guide`,
   ];
   return options.find((title) => title.length <= 60) ?? `Solar Companies in ${city.name}, ${city.stateAbbr}`;
 }
