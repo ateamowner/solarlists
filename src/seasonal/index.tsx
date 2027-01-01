@@ -5,6 +5,7 @@ import * as federalCredit202611 from "./federal-credit-2026-11";
 import * as daytonCommercialSolar202612 from "./dayton-commercial-solar-2026-12";
 import * as cincinnatiHub202612 from "./cincinnati-hub-2026-12";
 import * as hamiltonHub202612 from "./hamilton-hub-2026-12";
+import * as aesOhioRate202701 from "./aes-ohio-rate-2027-01";
 import { seasonalRegistry } from "./registry";
 
 /**
@@ -22,6 +23,7 @@ const blocks: Record<string, SeasonalBlock> = {
   "dayton-commercial-solar-2026-12": daytonCommercialSolar202612,
   "cincinnati-hub-2026-12": cincinnatiHub202612,
   "hamilton-hub-2026-12": hamiltonHub202612,
+  "aes-ohio-rate-2027-01": aesOhioRate202701,
 };
 
 function hubBlockFor(city: City): SeasonalBlock | undefined {

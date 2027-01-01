@@ -1,5 +1,6 @@
 import type { City } from "@/config/site";
 import type { Faq } from "@/lib/editorial";
+import { GridCostBlock, faqs as gridCostFaqs } from "./aes-ohio-rate-2027-01";
 
 /**
  * Federal tax credit status + winter planning block, drafted 2026-11-01 by
@@ -142,6 +143,7 @@ export function Section({ city }: { city: City }) {
         condition, shade from bare trees and {billHistory(city)} before a spring
         or summer install.
       </p>
+      <GridCostBlock city={city} />
       <p className="mt-3 text-sm leading-6 text-muted-foreground">
         SolarLists is not a tax advisor. Ask a tax professional how any credit
         applies to you.
@@ -160,6 +162,7 @@ export function faqs(city: City, base: Faq[]): Faq[] {
   const i = base.findIndex(
     (faq) => faq.question.startsWith("What does ") && faq.question.includes(" cost in ")
   );
-  if (i < 0) return [...base, added];
-  return [...base.slice(0, i + 1), added, ...base.slice(i + 1)];
+  const withCredit =
+    i < 0 ? [...base, added] : [...base.slice(0, i + 1), added, ...base.slice(i + 1)];
+  return gridCostFaqs(city, withCredit);
 }
