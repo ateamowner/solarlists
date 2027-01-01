@@ -48,6 +48,14 @@ const federalCreditSources = [
     name: "SEIA, Guide for Residential Solar Installers (Jan 2026)",
     href: "https://seia.org/media/13667/guide-for-residential-solar-installers_jan-2026.pdf/",
   },
+  {
+    name: "AES Ohio, Understanding energy supply",
+    href: "https://www.aes-ohio.com/energy-supply",
+  },
+  {
+    name: "OHEnergyRatings, Ohio Electric Utility Default Rates Increase in 2027",
+    href: "https://www.ohenergyratings.com/about-us/press/ohio-utility-rates-increase-january-2027",
+  },
 ];
 
 export default function SourcesPage() {
